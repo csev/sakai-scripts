@@ -152,7 +152,10 @@ echo Patching sakai.properties with SQL access information if needed
 echo $MYSQL_SOURCE
 echo $PROPFILE
 echo Hibernate dialect: $HIBERNATE_DIALECT
-sed < $PROPFILE "s'MYSQL_USER'$MYSQL_USER'" | sed "s'MYSQL_PASSWORD'$MYSQL_PASSWORD'" | sed "s'MYSQL_SOURCE'$MYSQL_SOURCE'" | sed "s'HIBERNATE_DIALECT'$HIBERNATE_DIALECT'" | sed "s'username@javax.sql.BaseDataSource=sakaiuser'username@javax.sql.BaseDataSource=$MYSQL_USER'" | sed "s'password@javax.sql.BaseDataSource=sakaipass'password@javax.sql.BaseDataSource=$MYSQL_PASSWORD'" > apache-tomcat-$TOMCAT/sakai/sakai.properties
+# Local sakai.properties often still names MariaDB103Dialect. Hibernate 6
+# removed that class. Rewrite it to the config.sh dialect along with the
+# HIBERNATE_DIALECT placeholder.
+sed < $PROPFILE "s'MYSQL_USER'$MYSQL_USER'" | sed "s'MYSQL_PASSWORD'$MYSQL_PASSWORD'" | sed "s'MYSQL_SOURCE'$MYSQL_SOURCE'" | sed "s'HIBERNATE_DIALECT'$HIBERNATE_DIALECT'" | sed "s'org.hibernate.dialect.MariaDB103Dialect'$HIBERNATE_DIALECT'" | sed "s'username@javax.sql.BaseDataSource=sakaiuser'username@javax.sql.BaseDataSource=$MYSQL_USER'" | sed "s'password@javax.sql.BaseDataSource=sakaipass'password@javax.sql.BaseDataSource=$MYSQL_PASSWORD'" > apache-tomcat-$TOMCAT/sakai/sakai.properties
 
 if [ -f "server-${TOMCAT_MAJOR}.xml" ]
 then
