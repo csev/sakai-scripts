@@ -42,4 +42,15 @@ export CATALINA_BASE="$CATALINA_HOME"
 export CATALINA_PID="$CATALINA_BASE/temp/catalina.pid"
 mkdir -p "$CATALINA_BASE/temp"
 
+# bin/setenv.sh is a copy of the patch. Refresh it so a pull of this
+# repo reaches a Tomcat that na.sh already unpacked. catalina.sh sources
+# that copy with /bin/sh.
+SETENV_PATCH="patches/apache-$TOMCAT-jdk21-setenv.sh"
+if [ -f "$SETENV_PATCH" ]; then
+    cp "$SETENV_PATCH" "apache-tomcat-$TOMCAT/bin/setenv.sh"
+    if [ -n "$LOG_DIRECTORY" ]; then
+        echo "CATALINA_OUT=$LOG_DIRECTORY/catalina.out" >> "apache-tomcat-$TOMCAT/bin/setenv.sh"
+    fi
+fi
+
 ./apache-tomcat-$TOMCAT/bin/startup.sh

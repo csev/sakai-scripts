@@ -175,11 +175,8 @@ if [ "$LOG_DIRECTORY" != "" ]; then
     echo "Logging to " $LOG_DIRECTORY
     cp apache-tomcat-$TOMCAT/conf/logging.properties patches/logging.properties
     sed < patches/logging.properties "s'\${catalina.base}/logs'$LOG_DIRECTORY'g" > apache-tomcat-$TOMCAT/conf/logging.properties
-    echo "Setting up setenv.sh"
-cat > apache-tomcat-$TOMCAT/bin/setenv.sh << EOF
-apache-tomcat-$TOMCAT
-CATALINA_OUT=$LOG_DIRECTORY/catalina.out
-EOF
+    echo "Appending CATALINA_OUT to setenv.sh"
+    echo "CATALINA_OUT=$LOG_DIRECTORY/catalina.out" >> apache-tomcat-$TOMCAT/bin/setenv.sh
 fi
 
 

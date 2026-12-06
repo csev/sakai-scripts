@@ -3,10 +3,11 @@
 # start.sh sources it too so it can print JAVA_OPTS before the launch.
 # Source this after config-dist.sh, from the scripts directory.
 #
-# setenv.sh sources it with TOMCAT_ENV_JDK_ONLY=1 so a direct
-# startup.sh still gets the JDK 21 opens without rebuilding JAVA_OPTS.
-
-if [ "$BASH" = "" ] ;then echo "Please run with bash"; exit 1; fi
+# setenv.sh sources the JDK21_OPTS block with TOMCAT_ENV_JDK_ONLY=1 so a
+# direct startup.sh still gets the JDK 21 opens. catalina.sh does that
+# source under /bin/sh (dash on Debian/Ubuntu). This block stays POSIX,
+# and the bash check is below the early return. A bash check here would
+# exit the Tomcat shell.
 
 export JDK21_OPTS="\
 --add-opens=java.base/java.io=ALL-UNNAMED \
@@ -44,6 +45,8 @@ export JDK21_OPTS="\
 if [ "$TOMCAT_ENV_JDK_ONLY" = "1" ]; then
     return 0
 fi
+
+if [ "$BASH" = "" ] ;then echo "Please run with bash"; exit 1; fi
 
 # This may be reconfigured to be a different garbage collector, but it will auto select
 export JDK11_GC="-Xlog:gc"

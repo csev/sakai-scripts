@@ -33,10 +33,9 @@ if [ -f apache-tomcat-$TOMCAT/bin/startup.sh ]; then
     fi
 
     echo "Starting Tomcat"
-    rm ./apache-tomcat-$TOMCAT/logs/*
     # JAVA_OPTS is already exported, including -debugger. Pass PORT so
     # start-tomcat.sh does not source config-dist.sh a second time.
-    export PORT TOMCAT TIMEZONE
+    export PORT TOMCAT TIMEZONE LOG_DIRECTORY
     bash start-tomcat.sh "$@"
 fi
 
